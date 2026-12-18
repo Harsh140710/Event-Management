@@ -1,0 +1,69 @@
+{
+  "name": "my-app",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "dotenv": "^17.4.2",
+      "zod": "^4.6.5",
+      "@types/bun": "^1.4.2",
+      "@trpc/server": "^11.19.0",
+      "better-auth": "1.6.22",
+      "jest": "^30.5.2",
+      "@types/jest": "^30.0.0",
+      "ts-jest": "^29.4.14",
+      "@jest/globals": "^30.5.2",
+      "jest-environment-jsdom": "^30.5.2",
+      "@trpc/client": "^11.19.0",
+      "@prisma/client": "^7.10.0"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --if-present --filter '*' dev",
+    "build": "bun run --if-present --filter '*' build",
+    "check-types": "bun run --if-present --filter '*' check-types",
+    "dev:web": "bun run --filter web dev",
+    "dev:server": "bun run --filter server dev",
+    "db:push": "bun run --filter @my-app/db db:push",
+    "db:studio": "bun run --filter @my-app/db db:studio",
+    "db:generate": "bun run --filter @my-app/db db:generate",
+    "db:migrate": "bun run --filter @my-app/db db:migrate",
+    "db:start": "bun run --filter @my-app/db db:start",
+    "db:watch": "bun run --filter @my-app/db db:watch",
+    "db:stop": "bun run --filter @my-app/db db:stop",
+    "db:down": "bun run --filter @my-app/db db:down",
+    "test": "bun run --filter web test && bun run --filter server test && bun run --filter @my-app/api test",
+    "lint:eslint": "eslint .",
+    "format:prettier": "prettier --write .",
+    "format:prettier:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@my-app/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@my-app/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.9",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.0"
+  },
+  "overrides": {
+    "kysely": "0.28.17"
+  },
+  "lint-staged": {
+    "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,astro,svelte}": ""
+  },
+  "packageManager": "bun@1.4.5"
+}
